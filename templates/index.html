@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container container-box">
+    <h2 class="title">🎓 Student Management Dashboard</h2>
+
+    <div class="text-center mb-4">
+        <a href="/add" class="btn btn-success btn-custom">➕ Add Student</a>
+    </div>
+
+    <div class="row">
+        {% for s in students %}
+        <div class="col-md-4">
+            <div class="student-card">
+                <h5>{{ s.name }}</h5>
+                <p>ID: {{ s.id }}</p>
+                <p>Age: {{ s.age }}</p>
+                <p>Email: {{ s.email }}</p>
+
+                <a href="/update/{{ s.id }}" class="btn btn-warning btn-sm btn-custom">Edit</a>
+                <a href="/delete/{{ s.id }}" class="btn btn-danger btn-sm btn-custom">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
